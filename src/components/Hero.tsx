@@ -9,9 +9,9 @@ const Hero = () => {
   });
 
   const socialLinks = [
-    { icon: GitHub, href: 'https://github.com/johndoe', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://linkedin.com/in/johndoe', label: 'LinkedIn' },
-    { icon: Mail, href: 'mailto:john@example.com', label: 'Email' },
+    { icon: GitHub, href: 'https://github.com/krish-0510', label: 'GitHub' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/krish2004parikh', label: 'LinkedIn' },
+    { icon: Mail, href: 'mailto:krish05parikh@gmail.com', label: 'Email' },
   ];
 
   return (
@@ -34,7 +34,7 @@ const Hero = () => {
           ease: 'easeOut',
         }}
       />
-      
+
       {/* Gradient overlay for better text readability */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70 z-1" />
 
@@ -63,7 +63,7 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-5xl md:text-7xl font-bold text-white mb-4"
         >
-          {'John Doe'.split('').map((char, index) => (
+          {'Krish Parikh'.split('').map((char, index) => (
             <motion.span
               key={index}
               initial={{ opacity: 0, y: 20 }}
@@ -85,7 +85,7 @@ const Hero = () => {
         >
           <span className="text-blue-400">Full Stack Developer</span>
           {' & '}
-          <span className="text-purple-400">UI/UX Enthusiast</span>
+          <span className="text-purple-400">Competitive Programmer</span>
         </motion.p>
 
         {/* Social Links */}

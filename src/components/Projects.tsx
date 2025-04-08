@@ -10,33 +10,33 @@ const Projects = () => {
 
   const projects = [
     {
-      title: 'E-Commerce Platform',
-      description: 'A full-stack e-commerce solution built with React, Node.js, and PostgreSQL. Features include real-time inventory management, secure payments, and an admin dashboard.',
-      image: 'https://images.unsplash.com/photo-1661956602116-aa6865609028?auto=format&fit=crop&q=80',
-      tags: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
+      title: 'Uber Clone',
+      description: 'A full-featured Uber clone implementing real-time tracking with SocketIO and integrated map services for ride-sharing functionality.',
+      image: 'https://images.unsplash.com/photo-1549990206-9fe9d5d4d285?auto=format&fit=crop&q=80',
+      tags: ['React', 'Node.js', 'MongoDB', 'SocketIO', 'Maps API'],
       links: {
-        github: 'https://github.com/johndoe/ecommerce',
-        live: 'https://example.com/ecommerce'
+        github: 'https://github.com/krish-0510/uber-clone',
+        live: 'https://uberclonebykrish.onrender.com/'
       }
     },
     {
-      title: 'AI Task Manager',
-      description: 'Smart task management application utilizing AI for task prioritization and scheduling. Built with Next.js and OpenAI API integration.',
-      image: 'https://images.unsplash.com/photo-1589652717521-10c0d092dea9?auto=format&fit=crop&q=80',
-      tags: ['Next.js', 'OpenAI', 'TypeScript', 'Tailwind'],
+      title: 'Desi Chat',
+      description: 'Real-time chat application built with MERN stack and SocketIO, featuring instant messaging and user authentication.',
+      image: 'https://images.unsplash.com/photo-1611606063065-ee7946f0787a?auto=format&fit=crop&q=80',
+      tags: ['React', 'Node.js', 'MongoDB', 'SocketIO'],
       links: {
-        github: 'https://github.com/johndoe/ai-tasks',
-        live: 'https://example.com/ai-tasks'
+        github: 'https://github.com/krish-0510/desi-chat',
+        live: 'https://desichat.onrender.com/'
       }
     },
     {
-      title: 'Real-Time Analytics Dashboard',
-      description: 'Interactive analytics dashboard with real-time data visualization. Features WebSocket integration and customizable widgets.',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80',
-      tags: ['React', 'D3.js', 'WebSocket', 'Node.js'],
+      title: 'Smart Shala',
+      description: 'SIH 2024 Grand Finalist project focused on revolutionizing online classroom management with AI integration. Streamlines digital learning experience.',
+      image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&q=80',
+      tags: ['React', 'Node.js', 'MongoDB', 'AI/ML', 'EdTech'],
       links: {
-        github: 'https://github.com/johndoe/analytics',
-        live: 'https://example.com/analytics'
+        github: 'https://github.com/krish-0510/Smart-Shala',
+        live: '#'
       }
     }
   ];

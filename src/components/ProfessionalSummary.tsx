@@ -9,30 +9,30 @@ const ProfessionalSummary = () => {
   });
 
   const stats = [
-    { icon: Code, value: '5+', label: 'Years of Experience' },
-    { icon: Users, value: '50+', label: 'Clients Served' },
-    { icon: Zap, value: '30+', label: 'Projects Completed' },
-    { icon: Award, value: '15+', label: 'Industry Awards' },
+    { icon: Code, value: '2+', label: 'Years Teaching' },
+    { icon: Users, value: '40+', label: 'Students Mentored' },
+    { icon: Zap, value: '3+', label: 'Major Projects' },
+    { icon: Award, value: '1', label: 'SIH Finalist' },
   ];
 
   const timelineEvents = [
     {
       year: '2023',
-      title: 'Senior Full Stack Developer',
-      company: 'Tech Innovators Inc.',
-      description: 'Led development of enterprise-scale applications using React and Node.js',
+      title: 'Computer Instructor',
+      company: 'Jack Computer, Chandkheda',
+      description: 'Taught and mentored over 40 students on C, C++, DSA, Java, Python, and MERN Stack',
     },
     {
-      year: '2021',
-      title: 'Full Stack Developer',
-      company: 'Digital Solutions Ltd.',
-      description: 'Architected and implemented microservices-based applications',
+      year: '2022',
+      title: 'Engineering Student',
+      company: 'Government Engineering College, Gandhinagar',
+      description: 'Pursuing engineering degree with 9 GPA',
     },
     {
-      year: '2019',
-      title: 'Frontend Developer',
-      company: 'Creative Web Agency',
-      description: 'Specialized in creating responsive and accessible web applications',
+      year: '2020',
+      title: '10th GSEB',
+      company: 'Sakar English School',
+      description: 'Achieved 99.91 PR in 10th standard board exams',
     },
   ];
 
@@ -48,9 +48,9 @@ const ProfessionalSummary = () => {
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-6">Professional Summary</h2>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Passionate full-stack developer with over 5 years of experience crafting elegant solutions 
-            to complex problems. Specialized in building scalable web applications using modern 
-            technologies and best practices. Committed to creating exceptional user experiences 
+            Passionate full-stack developer with over 5 years of experience crafting elegant solutions
+            to complex problems. Specialized in building scalable web applications using modern
+            technologies and best practices. Committed to creating exceptional user experiences
             through clean, efficient code and intuitive design.
           </p>
         </motion.div>
@@ -90,9 +90,8 @@ const ProfessionalSummary = () => {
               initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.2 }}
-              className={`relative grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 ${
-                index % 2 === 0 ? 'md:text-right' : 'md:flex-row-reverse'
-              }`}
+              className={`relative grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 ${index % 2 === 0 ? 'md:text-right' : 'md:flex-row-reverse'
+                }`}
             >
               <div className={index % 2 === 0 ? 'md:pr-12' : 'md:pl-12 md:col-start-2'}>
                 <span className="text-blue-400 font-bold text-xl mb-2 block">{event.year}</span>
@@ -101,9 +100,8 @@ const ProfessionalSummary = () => {
                 <p className="text-gray-300">{event.description}</p>
               </div>
               <div
-                className={`absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-gray-900 ${
-                  index % 2 === 0 ? 'md:top-0' : 'md:top-0'
-                }`}
+                className={`absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-gray-900 ${index % 2 === 0 ? 'md:top-0' : 'md:top-0'
+                  }`}
               />
             </motion.div>
           ))}

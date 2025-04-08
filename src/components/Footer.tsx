@@ -3,11 +3,11 @@ import { Github, Linkedin, Mail, Heart } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  
+
   const socialLinks = [
-    { icon: Github, href: 'https://github.com/johndoe', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://linkedin.com/in/johndoe', label: 'LinkedIn' },
-    { icon: Mail, href: 'mailto:john@example.com', label: 'Email' },
+    { icon: Github, href: 'https://github.com/krish-0510', label: 'GitHub' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/krish2004parikh', label: 'LinkedIn' },
+    { icon: Mail, href: 'mailto:krish05parikh@gmail.com', label: 'Email' },
   ];
 
   const quickLinks = [
@@ -25,7 +25,7 @@ const Footer = () => {
           <div>
             <h3 className="text-xl font-bold mb-4">John Doe</h3>
             <p className="text-gray-400 mb-4">
-              Crafting digital experiences with passion and precision.
+              Full stack development and competitive programming with passion.
             </p>
             <div className="flex gap-4">
               {socialLinks.map(({ icon: Icon, href, label }) => (
@@ -88,7 +88,7 @@ const Footer = () => {
         {/* Copyright */}
         <div className="border-t border-gray-800 pt-6 text-center text-gray-400">
           <p className="flex items-center justify-center gap-1">
-            Made with <Heart size={16} className="text-red-500" /> by John Doe © {currentYear}
+            Made with <Heart size={16} className="text-red-500" /> by Krish Parikh © {currentYear}
           </p>
         </div>
       </div>

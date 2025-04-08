@@ -24,51 +24,51 @@ const TechnicalShowcase = () => {
 
   const skillCategories = [
     {
-      title: 'Frontend Development',
+      title: 'Programming Languages',
+      icon: Code2,
+      skills: [
+        { name: 'C++', icon: Code2 },
+        { name: 'Java', icon: Code2 },
+        { name: 'JavaScript', icon: Code2 },
+        { name: 'Python', icon: Code2 },
+        { name: 'HTML/CSS', icon: Layout },
+        { name: 'TypeScript', icon: Code2 },
+      ]
+    },
+    {
+      title: 'Development Stack',
       icon: Layout,
       skills: [
-        { name: 'React.js', icon: Code2 },
-        { name: 'TypeScript', icon: Code2 },
-        { name: 'Next.js', icon: Globe },
-        { name: 'Tailwind CSS', icon: Layout },
-        { name: 'Redux', icon: Settings },
-        { name: 'Vue.js', icon: Code2 },
-      ]
-    },
-    {
-      title: 'Backend Development',
-      icon: Server,
-      skills: [
+        { name: 'React.js', icon: Layout },
         { name: 'Node.js', icon: Server },
-        { name: 'Python', icon: Terminal },
-        { name: 'GraphQL', icon: Database },
-        { name: 'REST APIs', icon: Globe },
         { name: 'Express.js', icon: Server },
-        { name: 'FastAPI', icon: Terminal },
-      ]
-    },
-    {
-      title: 'Cloud & DevOps',
-      icon: Cloud,
-      skills: [
-        { name: 'AWS', icon: Cloud },
-        { name: 'Docker', icon: Cpu },
-        { name: 'Kubernetes', icon: Settings },
-        { name: 'CI/CD', icon: Settings },
-        { name: 'Terraform', icon: Cloud },
-        { name: 'Monitoring', icon: Shield },
-      ]
-    },
-    {
-      title: 'Database & Tools',
-      icon: Database,
-      skills: [
-        { name: 'PostgreSQL', icon: Database },
         { name: 'MongoDB', icon: Database },
-        { name: 'Redis', icon: Database },
-        { name: 'Elasticsearch', icon: Search },
+        { name: 'MySQL', icon: Database },
+        { name: 'REST APIs', icon: Globe },
+      ]
+    },
+    {
+      title: 'Competitive Programming',
+      icon: TestTube,
+      skills: [
+        { name: 'LeetCode 1700', icon: Code2 },
+        { name: 'CodeChef 1600', icon: Code2 },
+        { name: 'GFG 1800', icon: Code2 },
+        { name: 'DSA', icon: Code2 },
+        { name: 'Problem Solving', icon: Search },
+        { name: 'Algorithms', icon: Settings },
+      ]
+    },
+    {
+      title: 'Tools & Technologies',
+      icon: Settings,
+      skills: [
         { name: 'Git', icon: Code2 },
-        { name: 'Jira', icon: Layout },
+        { name: 'GitHub', icon: Code2 },
+        { name: 'VS Code', icon: Code2 },
+        { name: 'Bootstrap', icon: Layout },
+        { name: 'Socket.IO', icon: Globe },
+        { name: 'Postman', icon: TestTube },
       ]
     }
   ];

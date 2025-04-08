@@ -43,8 +43,8 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Email</h4>
-                  <a href="mailto:john@example.com" className="text-gray-300 hover:text-white transition-colors">
-                    john@example.com
+                  <a href="mailto:krish05parikh@gmail.com" className="text-gray-300 hover:text-white transition-colors">
+                    krish05parikh@gmail.com
                   </a>
                 </div>
               </div>
@@ -55,8 +55,8 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Phone</h4>
-                  <a href="tel:+1234567890" className="text-gray-300 hover:text-white transition-colors">
-                    +1 (234) 567-890
+                  <a href="tel:+918469652025" className="text-gray-300 hover:text-white transition-colors">
+                    +91 84696 52025
                   </a>
                 </div>
               </div>
@@ -67,7 +67,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Location</h4>
-                  <p className="text-gray-300">San Francisco, CA</p>
+                  <p className="text-gray-300">Gandhinagar, Gujarat</p>
                 </div>
               </div>
             </div>
