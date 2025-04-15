@@ -36,7 +36,12 @@ const Hero = () => {
       />
 
       {/* Gradient overlay for better text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70 z-1" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-gray-900/90 to-gray-900/95 z-1" />
+
+      {/* Decorative elements */}
+      <div className="absolute top-20 right-10 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl z-1"></div>
+      <div className="absolute bottom-20 left-10 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl z-1"></div>
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-80 z-10"></div>
 
       {/* Content */}
       <div ref={ref} className="relative z-10 text-center px-4 max-w-4xl mx-auto">
@@ -47,11 +52,11 @@ const Hero = () => {
           transition={{ duration: 0.5 }}
           className="mb-8 relative inline-block"
         >
-          <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-xl animate-pulse" />
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/30 to-purple-500/30 rounded-full blur-xl animate-pulse" />
           <img
-            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80"
+            src="assets\images\profile.jpeg"
             alt="Professional Headshot"
-            className="w-32 h-32 rounded-full mx-auto border-4 border-white shadow-xl relative z-10"
+            className="w-32 h-38 rounded-full mx-auto border-4 border-white/20 shadow-xl relative z-10"
             loading="eager"
           />
         </motion.div>
@@ -61,7 +66,7 @@ const Hero = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-5xl md:text-7xl font-bold text-white mb-4"
+          className="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent"
         >
           {'Krish Parikh'.split('').map((char, index) => (
             <motion.span
@@ -102,11 +107,11 @@ const Hero = () => {
               aria-label={label}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/80 hover:text-white transition-colors"
-              whileHover={{ scale: 1.1 }}
+              className="bg-gray-800/50 p-3 rounded-lg backdrop-blur-sm border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300 hover:shadow-blue-500/10 hover:shadow-lg text-gray-300 hover:text-white group"
+              whileHover={{ y: -5 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Icon size={24} />
+              <Icon size={20} className="group-hover:text-blue-400 transition-colors" />
             </motion.a>
           ))}
         </motion.div>
@@ -121,17 +126,20 @@ const Hero = () => {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-3 bg-white text-gray-900 rounded-full font-semibold hover:bg-gray-100 transition-colors"
+            className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 rounded-lg font-semibold transition-all shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 text-white"
           >
             View My Work
           </motion.button>
-          <motion.button
+          <motion.a
+            href="/assets/docs/resume.pdf"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-3 bg-transparent text-white border-2 border-white rounded-full font-semibold hover:bg-white/10 transition-colors"
+            className="px-8 py-3 bg-transparent text-white border border-gray-700/50 hover:border-blue-500/50 rounded-lg font-semibold hover:bg-gray-800/50 transition-all backdrop-blur-sm"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Download Resume
-          </motion.button>
+          </motion.a>
         </motion.div>
       </div>
 
@@ -144,10 +152,12 @@ const Hero = () => {
           repeat: Infinity,
           delay: 1,
         }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white cursor-pointer"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white cursor-pointer z-10"
         onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
       >
-        <ChevronDown size={32} className="animate-bounce" />
+        <div className="p-2 rounded-full bg-gray-800/50 backdrop-blur-sm border border-gray-700/50">
+          <ChevronDown size={28} className="text-blue-400" />
+        </div>
       </motion.div>
     </section>
   );

@@ -18,16 +18,25 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-gray-900 text-white pt-12 pb-6">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-8">
+    <footer className="bg-gradient-to-b from-gray-900 to-black text-white pt-16 pb-8 relative">
+      {/* Decorative elements */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-80"></div>
+      <div className="absolute top-20 right-10 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-20 left-10 w-72 h-72 bg-purple-500/5 rounded-full blur-3xl"></div>
+      
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-64 mb-12">
           {/* Brand Section */}
-          <div>
-            <h3 className="text-xl font-bold mb-4">John Doe</h3>
-            <p className="text-gray-400 mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Krish Parikh</h3>
+            <p className="text-gray-300 mb-6 leading-relaxed">
               Full stack development and competitive programming with passion.
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-5">
               {socialLinks.map(({ icon: Icon, href, label }) => (
                 <motion.a
                   key={label}
@@ -35,62 +44,55 @@ const Footer = () => {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors"
-                  whileHover={{ scale: 1.1 }}
+                  className="bg-gray-800/50 p-3 rounded-lg backdrop-blur-sm border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300 hover:shadow-blue-500/10 hover:shadow-lg text-gray-300 hover:text-white group"
+                  whileHover={{ y: -5 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <Icon size={20} />
+                  <Icon size={20} className="group-hover:text-blue-400 transition-colors" />
                 </motion.a>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="text-xl font-bold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              {quickLinks.map(({ name, href }) => (
-                <li key={name}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Quick Links</h3>
+            <ul className="space-y-3">
+              {quickLinks.map(({ name, href }, index) => (
+                <motion.li 
+                  key={name}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
+                >
                   <a
                     href={href}
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-gray-300 hover:text-blue-400 transition-colors flex items-center group"
                   >
-                    {name}
+                    <span>{name}</span>
+                    <span className="ml-2 transform translate-x-0 group-hover:translate-x-1 transition-transform">→</span>
                   </a>
-                </li>
+                </motion.li>
               ))}
             </ul>
-          </div>
-
-          {/* Newsletter */}
-          <div>
-            <h3 className="text-xl font-bold mb-4">Stay Updated</h3>
-            <p className="text-gray-400 mb-4">
-              Subscribe to my newsletter for the latest updates and tech insights.
-            </p>
-            <form className="flex gap-2">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-2 bg-gray-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg transition-colors"
-              >
-                Subscribe
-              </motion.button>
-            </form>
-          </div>
+          </motion.div>
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-gray-800 pt-6 text-center text-gray-400">
-          <p className="flex items-center justify-center gap-1">
-            Made with <Heart size={16} className="text-red-500" /> by Krish Parikh © {currentYear}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="border-t border-gray-800/50 pt-8 text-center text-gray-400"
+        >
+          <p className="flex items-center justify-center gap-2 text-sm md:text-base">
+            Made with <Heart size={16} className="text-red-500 animate-pulse" /> by Krish Parikh © {currentYear}
           </p>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );
