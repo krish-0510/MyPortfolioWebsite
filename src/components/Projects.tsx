@@ -10,19 +10,9 @@ const Projects = () => {
 
   const projects = [
     {
-      title: 'Uber Clone',
-      description: 'A full-featured Uber clone implementing real-time tracking with SocketIO and integrated map services for ride-sharing functionality.',
-      image: 'https://images.unsplash.com/photo-1549990206-9fe9d5d4d285?auto=format&fit=crop&q=80',
-      tags: ['React', 'Node.js', 'MongoDB', 'SocketIO', 'Maps API'],
-      links: {
-        github: 'https://github.com/krish-0510/uber-clone',
-        live: 'https://uberclonebykrish.onrender.com/'
-      }
-    },
-    {
       title: 'Desi Chat',
       description: 'Real-time chat application built with MERN stack and SocketIO, featuring instant messaging and user authentication.',
-      image: 'https://images.unsplash.com/photo-1611606063065-ee7946f0787a?auto=format&fit=crop&q=80',
+      image: 'assets/images/desichat.png',
       tags: ['React', 'Node.js', 'MongoDB', 'SocketIO'],
       links: {
         github: 'https://github.com/krish-0510/desi-chat',
@@ -30,13 +20,23 @@ const Projects = () => {
       }
     },
     {
-      title: 'Smart Shala',
+      title: 'Uber Clone',
+      description: 'A full-featured Uber clone implementing real-time tracking with SocketIO and integrated map services for ride-sharing functionality.',
+      image: 'assets/images/uberclone.png',
+      tags: ['React', 'Node.js', 'MongoDB', 'SocketIO', 'Maps API'],
+      links: {
+        github: 'https://github.com/krish-0510/uber-clone',
+        live: 'https://uberclonebykrish.onrender.com/'
+      }
+    },
+    {
+      title: 'AirBNB Clone',
       description: 'SIH 2024 Grand Finalist project focused on revolutionizing online classroom management with AI integration. Streamlines digital learning experience.',
-      image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&q=80',
+      image: 'assets/images/airbnbclone.png',
       tags: ['React', 'Node.js', 'MongoDB', 'AI/ML', 'EdTech'],
       links: {
-        github: 'https://github.com/krish-0510/Smart-Shala',
-        live: '#'
+        github: 'https://github.com/krish-0510/MajorProject',
+        live: 'https://majorprojectbykrish.onrender.com/'
       }
     }
   ];
