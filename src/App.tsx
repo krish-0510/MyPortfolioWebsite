@@ -1,36 +1,41 @@
-// import React from 'react';
-import Hero from './components/Hero';
-import Navbar from './components/Navbar';
-import ProfessionalSummary from './components/ProfessionalSummary';
-import TechnicalShowcase from './components/TechnicalShowcase';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
+import { Rail, SlashBand, Unroll } from './components/Scroll';
+import Embers from './components/Embers';
+import Hero from './scenes/Hero';
+import Person from './scenes/Person';
+import { Archive, Works } from './scenes/Works';
+import Craft from './scenes/Craft';
+import { Honors, Path } from './scenes/Path';
+import Colophon from './scenes/Colophon';
 
-function App() {
+export default function App() {
   return (
-    <div className="min-h-screen bg-gray-900">
-      <Navbar />
-      <div id="home">
+    <>
+      <a
+        href="#person"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-hagane focus:px-4 focus:py-2 focus:font-mincho focus:text-sumi"
+      >
+        Skip to the content
+      </a>
+
+      <Unroll />
+      <Embers />
+      <Rail />
+
+      {/* Bottom room on phones, where the rail sits across the screen. */}
+      <main className="relative z-10 pb-16 lg:pb-0">
         <Hero />
-      </div>
-      <div id="about">
-        <ProfessionalSummary />
-      </div>
-      <div id="skills">
-        <TechnicalShowcase />
-      </div>
-      <div id="projects">
-        <Projects />
-      </div>
-      <div id="contact">
-        <Contact />
-      </div>
-      <Footer />
-      <ScrollToTop />
-    </div>
+        <SlashBand seed={2} />
+        <Person />
+        <SlashBand flip seed={5} />
+        <Works />
+        <Archive />
+        <SlashBand seed={7} />
+        <Craft />
+        <Path />
+        <Honors />
+        <SlashBand flip seed={11} />
+        <Colophon />
+      </main>
+    </>
   );
 }
-
-export default App;
