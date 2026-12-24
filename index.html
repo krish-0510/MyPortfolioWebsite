@@ -1,30 +1,211 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#13100d" />
-    <title>Krish Parikh — Full-stack engineer</title>
-    <meta
-      name="description"
-      content="Krish Parikh builds web platforms with real daily users: GetSubMate, Projectly and Jack Technologies. M.Sc. Computer Science at Paderborn University, open to Werkstudent and developer roles."
-    />
-    <meta property="og:title" content="Krish Parikh — Full-stack engineer" />
-    <meta
-      property="og:description"
-      content="Three live platforms, 100+ peak daily users, and an in-browser IDE used by 50+ students a day. Ahmedabad to Paderborn."
-    />
-    <meta property="og:type" content="website" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23c9452f'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23ede6d6' font-family='serif'%3E%E5%B7%A7%3C/text%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Krish Parikh, full-stack developer in Paderborn</title>
+  <meta name="description" content="Full-stack developer in Paderborn: MERN and Next.js, from the first design to the live site. M.Sc. Computer Science student at Paderborn University, available now.">
+  <meta name="theme-color" content="#ebebeb">
+  <link rel="canonical" href="https://krishparikh-portfolio.onrender.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Krish Parikh, full-stack developer in Paderborn">
+  <meta property="og:description" content="A portfolio you play like a chess game. Scroll to make the moves. The last one is yours.">
+  <meta property="og:url" content="https://krishparikh-portfolio.onrender.com/">
+  <meta property="og:image" content="https://krishparikh-portfolio.onrender.com/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/knight.bin" as="fetch" crossorigin>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <canvas id="board" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="name" href="#top">Krish Parikh</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="sound" type="button" aria-pressed="false">Sound <span aria-hidden="true">off</span></button>
+    <p class="score" aria-hidden="true"></p>
+  </header>
+
+  <main>
+    <section class="stop hero" id="top" data-view="hero" data-ply="0 0">
+      <h1><span>Krish<i></i></span> <span>Parikh<i></i></span></h1>
+      <div class="body">
+        <div>
+          <p class="lead">Full-stack developer in Paderborn. I design, build and run web products on my own, start to finish.</p>
+          <p>Available now for Werkstudent, <span class="nb">part-time</span> and <span class="nb">full-time</span> roles.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="mailto:krishparikhingermany@gmail.com">Email me</a>
+          <a href="#projects">See projects</a>
+        </div>
+        <p class="hint">Scroll to play the game. The last move is yours.</p>
+      </div>
+    </section>
+
+    <section class="stop" id="about" data-view="about" data-ply="2 6">
+      <div class="body">
+        <h2>From an empty folder to a live URL.</h2>
+        <p class="lead">I take a web product the whole way: design, frontend, backend, deployment and the bug fixes after launch.</p>
+        <p>I study Computer Science (M.Sc.) at Paderborn University and run two products of my own, GetSubMate and Projectly.</p>
+      </div>
+    </section>
+
+    <section class="stop" id="work" data-view="work" data-ply="7 14">
+      <div class="body">
+        <h2>Three years, one developer.</h2>
+        <p class="lead">Software Developer <span class="nb">(Full-Stack,</span> <span class="nb">part-time)</span> at Jack Computer Infotech, a training institute in Ahmedabad</p>
+        <p class="when">July 2023 to September 2026</p>
+        <ul>
+          <li>A learning portal used by <strong>50+ students</strong> every day, with separate access for admins, staff and students</li>
+          <li>A VS Code-like editor in the browser, where students write and run code</li>
+          <li>A course-video player, attendance tracking and course notes</li>
+          <li><strong>100+ students</strong> tutored in C, C++, Java, Python, DSA and MERN, and <strong>51 hours</strong> of video courses on Python and SQL</li>
+        </ul>
+        <p class="stack">MongoDB, Express.js, React, Node.js, Render</p>
+        <p><a href="https://jacktechnologies.onrender.com" target="_blank" rel="noopener">Visit the institute’s site</a></p>
+      </div>
+    </section>
+
+    <section class="stop" id="editor" data-view="tour" data-ply="18 18">
+      <div class="body">
+        <h2>Run some code.</h2>
+        <p>Students at the institute write and run code in a browser editor I built. This is a small one. It solves the knight’s tour: visit all 64 squares, each one once. Press Run<span class="on-board">, or click any square to start there</span>.</p>
+        <form class="editor">
+          <div class="editor-bar">
+            <label for="code">tour.js</label>
+            <button type="button" class="reset" hidden>Reset</button>
+            <button type="submit" class="button">Run</button>
+          </div>
+          <div class="editor-code">
+            <pre aria-hidden="true"></pre>
+            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+          </div>
+          <output for="code">Ready. The knight starts on c3.</output>
+        </form>
+      </div>
+    </section>
+
+    <section class="stop" id="projects" data-view="getsubmate" data-ply="18 20">
+      <div class="body">
+        <h2>GetSubMate</h2>
+        <p class="lead">Student sublets in Germany, starting in Paderborn.</p>
+        <p class="when">Since October 2026</p>
+        <ul>
+          <li>Email-verified messages between tenants and hosts</li>
+          <li>Every listing says whether Anmeldung is possible</li>
+          <li>Listings expire on their own after 30 days</li>
+        </ul>
+        <p class="stack">Next.js, Cloudflare</p>
+        <p><a class="button" href="https://getsubmate.com" target="_blank" rel="noopener">Visit getsubmate.com</a></p>
+        <img class="shot" loading="lazy" src="/shots/getsubmate.webp" width="1600" height="1000" data-glow="#4f7cff" alt="GetSubMate home page: “Your next chapter. A place for now.” beside an open blue door">
+      </div>
+    </section>
+
+    <section class="stop right" data-view="projectly" data-ply="21 23">
+      <div class="body">
+        <h2>Projectly</h2>
+        <p class="lead">A store for complete software projects, with source code and live demos.</p>
+        <p class="when">Since May 2026</p>
+        <ul>
+          <li>Razorpay checkout with real-time confirmation and instant delivery</li>
+          <li>Search by tech stack, category, difficulty and price</li>
+          <li><strong>100+ daily users</strong> at its peak</li>
+        </ul>
+        <p class="stack">MongoDB, Express.js, React, Node.js, Razorpay, Cloudflare Workers</p>
+        <p><a class="button" href="https://projectly.cc" target="_blank" rel="noopener">Visit projectly.cc</a></p>
+        <img class="shot" loading="lazy" src="/shots/projectly.webp" width="1600" height="1000" data-glow="#8d86ff" alt="Projectly home page: “Ship a complete project today.”">
+      </div>
+    </section>
+
+    <section class="stop" data-view="tools" data-ply="24 26">
+      <div class="body">
+        <h2>Developer tools</h2>
+        <p class="lead">Shortcuts for the dull part of starting a project.</p>
+        <p class="when">August 2025</p>
+        <ul>
+          <li><a href="https://marketplace.visualstudio.com/items?itemName=KrishParikh.mern-start-button" target="_blank" rel="noopener">MERN Start Button</a>, a VS Code extension used by <strong>30+ developers</strong></li>
+          <li>Three npm packages: <a class="nb" href="https://www.npmjs.com/package/krish-frontend" target="_blank" rel="noopener">krish-frontend</a>, <a class="nb" href="https://www.npmjs.com/package/krish-backend" target="_blank" rel="noopener">krish-backend</a> and <a class="nb" href="https://www.npmjs.com/package/spawn-files" target="_blank" rel="noopener">spawn-files</a></li>
+          <li>Offline video-merger apps for macOS and Windows</li>
+        </ul>
+        <p class="stack">JavaScript, Node.js, VS Code API, npm, Python</p>
+        <p><a class="button" href="https://github.com/krish-0510" target="_blank" rel="noopener">See my GitHub</a></p>
+        <img class="shot" loading="lazy" src="/shots/tools.webp" width="1600" height="1000" data-glow="#ffffff" alt="Terminal with three commands: npx krish-frontend, npx krish-backend and npx spawn-files">
+      </div>
+    </section>
+
+    <section class="stop right" id="results" data-view="results" data-ply="26 28">
+      <div class="body">
+        <h2>Where I finished.</h2>
+        <table>
+          <caption class="hidden">Competition results</caption>
+          <thead class="hidden"><tr><th scope="col">Place</th><th scope="col">Competition</th><th scope="col">Year</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1st</th><td>CodeCraft Hackathon, Nirma University</td><td>2026</td></tr>
+            <tr><th scope="row">1st</th><td>in India, CodeChef Monday Munch DSA Challenge</td><td>2024</td></tr>
+            <tr><th scope="row">Top 5</th><td>Smart India Hackathon, national grand final in New Delhi, with <span class="nb">Smart-Shala</span> for digital classrooms</td><td>2024</td></tr>
+            <tr><th scope="row">939th</th><td>worldwide, LeetCode Weekly Contest 412</td><td>2024</td></tr>
+            <tr><th scope="row">Finalist</th><td>SSIP Hackathon, Gujarat state level</td><td>2023</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="stop" id="skills" data-view="skills" data-ply="28 29">
+      <div class="body">
+        <h2>What I work with.</h2>
+        <dl>
+          <div><dt>Languages</dt><dd>JavaScript, TypeScript, Python, C++, Java, C, SQL, PHP</dd></div>
+          <div><dt>Frontend</dt><dd>React.js, Next.js, React Native (Expo), HTML5, CSS3, Tailwind CSS, Bootstrap</dd></div>
+          <div><dt>Backend and data</dt><dd>Node.js, Express.js, FastAPI, ASP.NET, REST APIs, Socket.IO, MongoDB, MySQL</dd></div>
+          <div><dt>Cloud and tools</dt><dd>Linux, Cloudflare Workers, Render, Git, GitHub, npm, Postman, VS Code, Razorpay</dd></div>
+          <div><dt>AI tools, daily</dt><dd>Claude Code, OpenAI Codex, Google Antigravity</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="stop right" id="education" data-view="education" data-ply="29 30">
+      <div class="body">
+        <h2>Ahmedabad to Paderborn.</h2>
+        <dl>
+          <div><dt>Since 2026</dt><dd><strong>M.Sc. Computer Science</strong>, Paderborn University. Expected to finish in September 2028.</dd></div>
+          <div><dt>2022 to 2026</dt><dd><strong>B.E. Computer Engineering</strong>, Government Engineering College Gandhinagar (GTU). <span class="nb">CGPA 9.11 out of 10.</span></dd></div>
+          <div><dt>2022 to 2023</dt><dd><strong>C-DAC certificate</strong> in C, C++, Java and web technologies.</dd></div>
+          <div><dt>I speak</dt><dd>English (C1, IELTS 8.0), German (A2/B1, improving), Gujarati and Hindi (native)</dd></div>
+          <div><dt>I teach</dt><dd>On YouTube: competitive programming at @phoder-coder and a 100-lecture C course at @GTUExpress</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="stop" id="music" data-view="music" data-ply="30 30">
+      <div class="body">
+        <h2>Every file is a note.</h2>
+        <p class="lead">I am rated 2000 on chess.com and have played piano for two years.</p>
+        <p>In German, A to H are all musical notes. So each file of a chessboard has its own, and every move makes a sound. <span class="on-board">Click the board to play it, or hear the whole game as a tune.</span></p>
+        <p><button type="button" class="button play">Play the game</button></p>
+      </div>
+    </section>
+
+    <section class="stop finale" id="contact" data-view="contact" data-ply="32 32">
+      <div class="body">
+        <h2>Your move.</h2>
+        <p class="lead" id="puzzle" role="status">White mates in one. Drag the rook to finish the game.</p>
+        <p><a class="mail" href="mailto:krishparikhingermany@gmail.com">krishparikhingermany<wbr>@gmail.com</a></p>
+        <p class="links">
+          <a href="https://github.com/krish-0510" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/krish2004parikh" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+        <p class="colophon">The board replays Paul Morphy against the Duke of Brunswick and Count Isouard, Paris, 1858. Set in Mona Sans.</p>
+      </div>
+    </section>
+  </main>
+
+  <button id="rook" type="button" hidden>Play rook to d8, checkmate</button>
+</body>
 </html>

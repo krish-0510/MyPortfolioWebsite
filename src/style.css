@@ -1,0 +1,364 @@
+@import '@fontsource-variable/mona-sans/standard.css';
+
+/* The large name is also drawn in a canvas, and there Safari knows no font widths. So it has a face
+   of its own that is always this wide. Same file, loaded once. */
+@font-face {
+  font-family: 'Mona Sans Wide';
+  font-weight: 200 900;
+  font-stretch: 112.5%;
+  font-display: block; /* rather a moment later than first in another font */
+  src: url(@fontsource-variable/mona-sans/files/mona-sans-latin-standard-normal.woff2) format('woff2-variations');
+}
+
+/* Every section gets its own --ground and --ink from theme.js. The ones here are those of the
+   first section, for the moment before the script runs. */
+:root {
+  --ground: #ebebeb;
+  --ink: #0a0a0a;
+  --font: 'Mona Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --bar: 4.75rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: clamp(16px, min(1.28vw, 2.15vh), 23px);
+  background: var(--ground);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--ink) var(--ground);
+}
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body { font: 400 1rem/1.5 var(--font); overflow-x: clip; }
+
+h1, h2 { font-weight: 600; font-stretch: 110%; text-wrap: balance; }
+h2 { font-size: min(3.8rem, 4.85vw); line-height: 1; letter-spacing: -0.04em; }
+p, li, dd, td { text-wrap: pretty; }
+.nb { white-space: nowrap; }
+ul { list-style: none; }
+
+a, .link {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline 0.06em;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-thickness 0.2s;
+}
+a:hover, .link:hover { text-decoration-thickness: 0.14em; }
+::selection { background: var(--ink); color: var(--ground); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* A button is a square of the board: it changes sides when you reach for it. */
+.button {
+  display: inline-block;
+  padding: 0.8em 1.3em;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  transition: background 0.2s, color 0.2s;
+}
+.button:hover { background: var(--ground); color: var(--ink); }
+.button:focus-visible { outline-color: var(--ink); }
+/* No fades while the page loads: the button would start from the browser's own blue link. */
+html:not(.gl, .flat) * { transition: none; }
+
+.skip { position: fixed; z-index: 9; left: 1rem; top: -5rem; padding: 0.8rem 1.1rem; background: var(--ink); color: var(--ground); }
+.skip:focus { top: 1rem; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#board { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
+.gl #board { opacity: 1; }
+
+/* ---------- Header ---------- */
+.bar {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: var(--bar);
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+.bar a { text-decoration-color: transparent; }
+.bar a:hover, .bar a:focus-visible { text-decoration-color: currentColor; text-decoration-thickness: 0.09em; }
+.bar nav { display: flex; gap: 1.7rem; margin-left: auto; }
+.name { white-space: nowrap; font-size: 1.05rem; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.sound { min-width: 6em; font-weight: 500; text-align: right; }
+.sound:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+/* The edge of a section repaints the header on its way past. The background is as tall as the
+   header and centred like its text, so --cut means the same height in every item. */
+.split :is(a, .sound, .score), .burst :is(.bar a, .sound, .score, .finale .body > *) {
+  background: linear-gradient(var(--ink) var(--cut), var(--ink-2) 0) center / 100% var(--bar) no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.split a { text-decoration: none; }
+/* The same for the circle that spreads from the fallen king. */
+.burst :is(.bar a, .sound, .score, .finale .body > *) {
+  background-image: radial-gradient(circle at var(--x) var(--y), var(--ink-2) var(--r), var(--ink) 0);
+  background-size: auto;
+}
+.burst .bar a { text-decoration: none; }
+/* The large name turns into this one on scroll: scene.js sets --docked. */
+html:not(.flat) .name { opacity: var(--docked, 0); }
+html:not(.flat) .name:focus-visible { opacity: 1; }
+
+/* ---------- Sections ---------- */
+main { position: relative; z-index: 1; pointer-events: none; }
+.body > * { pointer-events: auto; }
+.body :is(a, button, textarea) { scroll-margin-top: calc(var(--bar) + 2.4rem); } /* the focus never hides under the header */
+.stop { position: relative; height: 190vh; padding: 0 var(--gutter); color: var(--ink); }
+html:not(.gl) .stop { background: var(--ground); }
+.body {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long code lines must not widen the column */
+  align-content: center;
+  width: calc(min(41%, 33rem) + 2rem);
+  min-height: 100vh;
+  margin: 0 -1rem;
+  padding: var(--bar) 1rem 2rem;
+  container-type: inline-size;
+  /* Text slides away under the header instead of running through it. main.js sets --above. */
+  --edge: calc(var(--above, 0px) + var(--bar));
+  mask-image: linear-gradient(transparent calc(var(--edge) - 1.1rem), #000 calc(var(--edge) + 0.4rem));
+}
+.right .body { margin-left: auto; }
+.tall { height: auto; }
+.tall .body { position: relative; }
+
+.body > * + * { margin-top: 1.15rem; }
+.body > h2 + * { margin-top: 1.5rem; }
+.lead { font-size: 1.3rem; line-height: 1.38; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
+.body > .lead + .when { margin-top: 0.35rem; }
+.stack { font-weight: 500; }
+.body li { position: relative; padding-left: 1.5rem; }
+.body li + li { margin-top: 0.55rem; }
+/* List markers are board squares. */
+.body li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.4em; height: 0.4em; background: currentColor; }
+
+/* ---------- Hero ---------- */
+/* The king stands between first and last name. The name is as wide as the page, unless the window
+   is too low for him. main.js reads his place from the end of the first word, and scene.js prints
+   the name again behind him, so the text itself is hidden from view. */
+.hero {
+  display: grid;
+  grid-template: minmax(6rem, 1fr) auto / minmax(0, 1fr);
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--bar) var(--gutter) clamp(1.3rem, 5.5vh, 3.4rem);
+}
+.hero h1 { container-type: size; display: flex; align-items: end; white-space: nowrap; }
+.hero h1 span {
+  margin: 0 0 0.3em -0.07em; /* the stem of the K stands exactly above the text */
+  font-family: 'Mona Sans Wide', var(--font);
+  font-size: min(17.8cqw, (100cqh + 2.5rem) / 1.87);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+.hero h1 span + span { margin-left: 0.565em; }
+.hero h1 i { display: inline-block; } /* empty, so it stands on the baseline */
+.gl .hero h1 { opacity: 0; transition: opacity 0.2s 0.7s; }
+/* Away from the top the board shows the name in another place already, so they swap at once. */
+.gl.moved .hero h1, .gl.moved:not(.scrolled) #board { transition: none; }
+.hero .body {
+  position: relative;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  mask: none;
+  grid-template-columns: minmax(0, 33rem) minmax(11rem, 1fr);
+  gap: 1.4rem 3rem;
+  align-items: end;
+}
+.hero .body > * { margin: 0; }
+.hero .lead + p { margin-top: 0.5rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; grid-row: 2; }
+.hint { grid-area: 1 / 2 / span 2; justify-self: end; max-width: 13rem; text-align: right; text-wrap: balance; }
+
+/* ---------- Editor ---------- */
+.editor { --ground: #0a0a0a; --ink: #fff; background: var(--ground); color: var(--ink); }
+.editor-bar { display: flex; align-items: center; gap: 1.2rem; padding: 0.7rem 0.7rem 0.7rem 1.1rem; }
+.editor-bar label { margin-right: auto; font-weight: 500; }
+.editor .button { padding: 0.5em 1.1em; }
+.reset { text-decoration: underline; text-underline-offset: 0.2em; }
+.editor-code { display: grid; max-height: min(19rem, 40vh); overflow: auto; background: #161616; scrollbar-color: #555 #161616; }
+/* What is typed and its highlighted copy share one cell, so both are the same size and scroll as one. */
+.editor pre, .editor textarea {
+  grid-area: 1 / 1;
+  font: 400 0.86rem/1.55 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  padding: 0.95rem 1.1rem;
+  white-space: pre;
+  tab-size: 2;
+}
+.editor textarea {
+  width: 100%;
+  height: 100%;
+  color: transparent;
+  caret-color: #fff;
+  background: none;
+  border: 0;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+}
+.editor-code:has(:focus-visible) { outline: 2px solid #fff; outline-offset: -2px; }
+.editor textarea::selection { background: rgb(255 255 255 / 0.25); }
+.editor pre { color: #bdbdbd; }
+.tok-c { color: #8a8a8a; }
+.tok-k { color: #fff; font-weight: 600; }
+.tok-n, .tok-s, .tok-f { color: #fff; }
+.editor output { display: block; min-height: 3.1rem; padding: 0.85rem 1.1rem 0.7rem; font-weight: 500; }
+
+/* ---------- Tables of facts: rows alternate like ranks ---------- */
+table { width: 100%; border-collapse: collapse; }
+table, dl { font-size: 1rem; }
+tbody th, tbody td { padding: 0.72rem 1rem 0.58rem; text-align: left; vertical-align: baseline; }
+tbody th { width: 1%; font-size: 1.3rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; }
+tbody td:last-child { width: 1%; }
+dl > div { display: grid; grid-template-columns: 8.4rem 1fr; gap: 0 1rem; padding: 0.7rem 1rem 0.56rem; }
+dt, strong { font-weight: 600; }
+tbody tr:nth-child(odd), dl > div:nth-child(odd) { background: rgb(255 255 255 / 0.55); }
+/* In a narrow column: place and year on one line, the competition below. */
+@container (max-width: 26rem) {
+  dl > div { grid-template-columns: 1fr; }
+  tbody tr { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  tbody th, tbody td, tbody td:last-child { width: auto; }
+  tbody th { padding-bottom: 0.2rem; }
+  tbody td:not(:last-child) { grid-area: 2 / 1 / auto / span 2; padding-top: 0; }
+}
+
+/* ---------- Contact ---------- */
+.finale { height: 130vh; }
+.finale h2 { font-size: min(6rem, 7.6vw, 14vh); line-height: 0.9; }
+.mail { font-size: 1.45rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.links { display: flex; gap: 1.6rem; font-size: 1.2rem; }
+.colophon { padding-top: 1.4rem; font-size: 0.92rem; max-width: 27rem; }
+
+/* The rook is a real button, so the last move works with touch and keyboard too. */
+#rook {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  color: transparent;
+  font-size: 1px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#rook:active { cursor: grabbing; }
+#rook:focus-visible { outline-color: #fff; }
+
+.score {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+.gl .score { opacity: 1; }
+@media (max-width: 960px) { .score { left: 36%; } } /* further from the links */
+
+/* With WebGL the screenshots stand on the board. Without it they stay in the text. */
+.shot { display: block; width: 100%; height: auto; }
+.gl .shot { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.flat :is(.hint, .on-board, #puzzle, .colophon) { display: none; }
+
+/* Phones on their side. */
+@media (max-height: 480px) {
+  html { font-size: 14px; }
+}
+
+/* ---------- Phones and portrait tablets: board above, text below. Same rule as in main.js ---------- */
+@media (max-width: 639px), (orientation: portrait) {
+  html { font-size: clamp(16px, 2.1vw, 20px); }
+  .bar { gap: 1rem; }
+  .scrolled .bar::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 -2.2rem;
+    background: var(--ground);
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+  .split.bar::before { background: linear-gradient(var(--ground) var(--cut), var(--ground-2) 0); }
+  .bar nav { gap: 1.05rem; }
+  .name { font-size: 1.1rem; }
+  .sound { min-width: 5.6em; }
+  .stop { height: auto; padding: 56svh 0 0; }
+  .body, .right .body {
+    position: relative;
+    width: auto;
+    margin: 0;
+    min-height: 0;
+    padding: 2.2rem var(--gutter) 2.6rem;
+    background: var(--ground);
+    mask: none;
+    pointer-events: auto;
+  }
+  .body::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: 4.5rem;
+    background: var(--ground);
+    mask-image: linear-gradient(to top, #000, transparent);
+    pointer-events: none;
+  }
+  h2 { font-size: clamp(2.2rem, 10.5vw, 5rem); }
+  .finale h2 { font-size: clamp(2.6rem, 13vw, 7rem); }
+  .hero { padding: var(--bar) 0 0; }
+  .hero h1 { flex-direction: column; align-items: start; justify-content: end; margin: 0 var(--gutter); }
+  .hero h1 span { margin-bottom: 0; font-size: min(35.77cqw, (100cqh + 1.2rem) / 2.65); }
+  .hero h1 span + span { margin: 0 0 0.2em -0.07em; }
+  .hero .body::before { content: none; }
+  .hero .body { padding: 0.5rem var(--gutter) 1.5rem; grid-template-columns: 1fr; gap: 1.1rem; }
+  .hero .lead { font-size: min(1.3rem, 5.35vw); }
+  .actions { grid-row: auto; }
+  .hint { grid-area: auto; justify-self: start; max-width: none; padding: 0; text-align: left; }
+  .finale { height: auto; min-height: 100lvh; padding-top: 62svh; }
+  .score { left: var(--gutter); top: calc(var(--bar) - 0.4rem); translate: none; }
+  .split .score { background-position: 0 calc(0.4rem - var(--bar)); background-size: 100% calc(var(--bar) * 2); }
+  .burst .finale .body { background: radial-gradient(circle at var(--x) var(--y), var(--ground-2) var(--r), var(--ground) 0); }
+  .burst .finale .body::before { background: radial-gradient(circle at var(--x) calc(var(--y) + 4.5rem), var(--ground-2) var(--r), var(--ground) 0); }
+  .burst .bar::before { visibility: hidden; }
+  .mail { font-size: clamp(1.3rem, 6vw, 2.2rem); }
+  .editor-code { max-height: 15.5rem; }
+}
+@media (max-width: 460px) {
+  .bar nav a:not(:last-child) { display: none; }
+}
+
+/* Without a board there is nothing to leave room for. */
+.flat .stop:not(.hero) { height: auto; padding-top: 0; }
+.flat .stop:not(.hero) .body { position: relative; min-height: 0; padding-block: 5rem; mask: none; }
+.flat .body::before { content: none; }
+
+/* h2 lines come up out of the table, the way the pieces do. */
+@media (prefers-reduced-motion: no-preference) {
+  .gl h2 { clip-path: inset(-0.1em -0.2em 100% -0.2em); translate: 0 0.55em; transition: clip-path 0.75s cubic-bezier(0.2, 0.7, 0.1, 1), translate 0.75s cubic-bezier(0.2, 0.7, 0.1, 1); }
+  .gl .seen h2 { clip-path: inset(-0.1em -0.2em -0.25em -0.2em); translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
